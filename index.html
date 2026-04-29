@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kávéház Aurora — Reggeli rituálék óta 1924</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f4ede0;
+    --cream-deep: #ebe1ce;
+    --bean: #2b1810;
+    --espresso: #4a2e1f;
+    --crema: #c8956d;
+    --rust: #b54e2a;
+    --olive: #6b6b3a;
+    --ink: #1a1410;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Fraunces', serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  .mono {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    padding: 1.5rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, var(--cream) 60%, transparent);
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+    font-style: italic;
+  }
+
+  .logo span { color: var(--rust); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--ink);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--rust);
+    transition: width 0.4s ease;
+  }
+
+  .nav-links a:hover { color: var(--rust); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 8rem 2.5rem 4rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-meta {
+    position: absolute;
+    top: 7rem;
+    right: 2.5rem;
+    text-align: right;
+    color: var(--espresso);
+  }
+
+  .hero-meta div { margin-bottom: 0.4rem; }
+
+  .hero h1 {
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    line-height: 0.92;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    margin-bottom: 2rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rust);
+    font-weight: 300;
+  }
+
+  .hero h1 .underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero h1 .underline::after {
+    content: '';
+    position: absolute;
+    bottom: 0.15em;
+    left: -0.05em; right: -0.05em;
+    height: 0.12em;
+    background: var(--crema);
+    z-index: -1;
+    opacity: 0.6;
+  }
+
+  .hero-text {
+    max-width: 460px;
+  }
+
+  .hero-text p {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--espresso);
+    margin-bottom: 2.5rem;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .btn {
+    padding: 1rem 2rem;
+    background: var(--bean);
+    color: var(--cream);
+    text-decoration: none;
+    border-radius: 999px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .btn:hover {
+    background: var(--rust);
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--bean);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--bean);
+    border: 1px solid var(--bean);
+  }
+
+  .btn-ghost:hover {
+    background: var(--bean);
+    color: var(--cream);
+  }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    max-width: 480px;
+    justify-self: end;
+  }
+
+  .cup {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 35% 30%, var(--crema) 0%, var(--espresso) 45%, var(--bean) 100%);
+    border-radius: 50% 50% 48% 52% / 45% 45% 55% 55%;
+    box-shadow:
+      inset -20px -30px 60px rgba(0,0,0,0.4),
+      inset 15px 20px 40px rgba(255,220,180,0.15),
+      0 30px 60px rgba(43, 24, 16, 0.3);
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .steam {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    width: 4px;
+    height: 80px;
+    background: linear-gradient(to top, rgba(255,255,255,0.4), transparent);
+    border-radius: 50%;
+    filter: blur(8px);
+  }
+
+  .steam:nth-child(2) { left: 40%; animation: steam 3s ease-in-out infinite; }
+  .steam:nth-child(3) { left: 50%; animation: steam 3s ease-in-out infinite 0.7s; }
+  .steam:nth-child(4) { left: 60%; animation: steam 3s ease-in-out infinite 1.4s; }
+
+  .badge-circle {
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    width: 140px;
+    height: 140px;
+    background: var(--rust);
+    color: var(--cream);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.1rem;
+    line-height: 1.1;
+    text-align: center;
+    transform: rotate(-12deg);
+    animation: spin 30s linear infinite;
+  }
+
+  .badge-circle svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  @keyframes steam {
+    0% { opacity: 0; transform: translateY(0) scaleX(1); }
+    50% { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(-40px) scaleX(2); }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Marquee */
+  .marquee {
+    border-top: 1px solid var(--bean);
+    border-bottom: 1px solid var(--bean);
+    overflow: hidden;
+    background: var(--cream-deep);
+    padding: 1.2rem 0;
+  }
+
+  .marquee-inner {
+    display: flex;
+    gap: 4rem;
+    white-space: nowrap;
+    animation: marquee 40s linear infinite;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--bean);
+  }
+
+  .marquee-inner span::before {
+    content: '✦';
+    margin-right: 4rem;
+    color: var(--rust);
+    font-style: normal;
+  }
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 7rem 2.5rem;
+    position: relative;
+  }
+
+  .section-label {
+    color: var(--rust);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--rust);
+  }
+
+  .section-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 4rem;
+    max-width: 900px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  /* MENU */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--bean);
+  }
+
+  .menu-item {
+    padding: 2.5rem 2rem;
+    border-bottom: 1px solid var(--bean);
+    border-right: 1px solid var(--bean);
+    transition: background 0.4s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .menu-item:hover {
+    background: var(--cream-deep);
+  }
+
+  .menu-item:hover .menu-num {
+    color: var(--rust);
+  }
+
+  .menu-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--espresso);
+    margin-bottom: 1.5rem;
+    transition: color 0.3s;
+  }
+
+  .menu-item h3 {
+    font-size: 1.6rem;
+    font-weight: 400;
+    margin-bottom: 0.8rem;
+    font-style: italic;
+  }
+
+  .menu-item p {
+    color: var(--espresso);
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .menu-price {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--bean);
+    border-top: 1px dashed var(--crema);
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* STORY */
+  .story {
+    background: var(--bean);
+    color: var(--cream);
+    overflow: hidden;
+  }
+
+  .story .section-label { color: var(--crema); }
+  .story .section-label::before { background: var(--crema); }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .story-text p {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    color: var(--cream-deep);
+  }
+
+  .story-text p:first-of-type {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--cream);
+  }
+
+  .story-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--espresso);
+  }
+
+  .stat-num {
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--crema);
+    font-style: italic;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream-deep);
+  }
+
+  .story-visual {
+    position: relative;
+    aspect-ratio: 3/4;
+  }
+
+  .photo-frame {
+    position: absolute;
+    background: var(--cream);
+    padding: 1rem 1rem 3rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+
+  .photo-1 {
+    top: 0; left: 0;
+    width: 65%;
+    transform: rotate(-4deg);
+    z-index: 2;
+  }
+
+  .photo-2 {
+    bottom: 0; right: 0;
+    width: 65%;
+    transform: rotate(5deg);
+    z-index: 1;
+  }
+
+  .photo-img {
+    aspect-ratio: 1;
+    border-radius: 2px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .photo-1 .photo-img {
+    background: linear-gradient(135deg, #8b6f47, #4a2e1f, #2b1810);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .photo-1 .photo-img::after {
+    content: '☕';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    opacity: 0.3;
+  }
+
+  .photo-2 .photo-img {
+    background: linear-gradient(135deg, #c8956d, #b54e2a, #6b3d1a);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .photo-2 .photo-img::after {
+    content: '🫘';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    opacity: 0.3;
+  }
+
+  .photo-caption {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    text-align: center;
+    color: var(--bean);
+    margin-top: 1rem;
+  }
+
+  /* VISIT */
+  .visit {
+    background: var(--cream-deep);
+  }
+
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .hours-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .hours-table tr {
+    border-bottom: 1px dashed var(--crema);
+  }
+
+  .hours-table td {
+    padding: 1.2rem 0;
+    font-size: 1.1rem;
+  }
+
+  .hours-table td:first-child {
+    font-style: italic;
+    color: var(--espresso);
+  }
+
+  .hours-table td:last-child {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.95rem;
+  }
+
+  .hours-table tr.today {
+    color: var(--rust);
+  }
+
+  .hours-table tr.today td:first-child::before {
+    content: '→ ';
+    color: var(--rust);
+  }
+
+  .visit-info h3 {
+    font-size: 2rem;
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .visit-info address {
+    font-style: normal;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--espresso);
+    margin-bottom: 2rem;
+  }
+
+  .visit-info address strong {
+    display: block;
+    color: var(--bean);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--bean);
+    color: var(--cream);
+    padding: 4rem 2.5rem 2rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--espresso);
+  }
+
+  .footer-brand h2 {
+    font-size: 2.5rem;
+    font-style: italic;
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+
+  .footer-brand p {
+    color: var(--cream-deep);
+    max-width: 300px;
+    line-height: 1.6;
+  }
+
+  .footer-col h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--crema);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-col ul {
+    list-style: none;
+  }
+
+  .footer-col li {
+    margin-bottom: 0.7rem;
+  }
+
+  .footer-col a {
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-col a:hover { color: var(--crema); }
+
+  .footer-bottom {
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    color: var(--crema);
+    font-size: 0.85rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 7rem 1.5rem 3rem;
+    }
+    .hero-meta {
+      position: static;
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+    .hero-visual {
+      max-width: 320px;
+      margin: 0 auto;
+    }
+    section { padding: 4rem 1.5rem; }
+    .story-grid, .visit-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .footer-bottom {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  }
+
+  /* Reveal animation */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Aurora<span>·</span>kávéház</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menü</a></li>
+    <li><a href="#story">Történet</a></li>
+    <li><a href="#visit">Látogatás</a></li>
+    <li><a href="#kapcsolat">Kapcsolat</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="mono section-label">№ 01 — Reggeli rituálé</div>
+    <h1>
+      A nap <em>legcsendesebb</em><br>
+      órája egy <span class="underline">csésze</span><br>
+      mellett kezdődik.
+    </h1>
+    <p>Kicsi kávéház Budapest szívében, ahol a lassúság kiváltság, a kávé pedig költészet. Reggeltől késő délutánig várunk — friss pörkölt szemekkel és kézműves süteményekkel.</p>
+    <div class="cta-row">
+      <a href="#menu" class="btn">Nézd meg a menüt →</a>
+      <a href="#visit" class="btn btn-ghost">Foglalj asztalt</a>
+    </div>
+  </div>
+
+  <div class="hero-meta mono">
+    <div>Budapest · VII. kerület</div>
+    <div>Alapítva 1924-ben</div>
+    <div>47.4979° É · 19.0584° K</div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="steam"></div>
+    <div class="steam"></div>
+    <div class="steam"></div>
+    <div class="cup"></div>
+    <div class="badge-circle">
+      <svg viewBox="0 0 200 200">
+        <defs>
+          <path id="circ" d="M 100,100 m -75,0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0"/>
+        </defs>
+        <text font-family="DM Mono" font-size="14" fill="#f4ede0" letter-spacing="3">
+          <textPath href="#circ">★ KÉZMŰVES PÖRKÖLÉS ★ NAPONTA FRISS ★</textPath>
+        </text>
+      </svg>
+      <div>Est.<br>1924</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-inner">
+    <span>Egyiránt frissen pörkölve</span>
+    <span>Reggeltől délutánig</span>
+    <span>Kézzel készült édességek</span>
+    <span>Lassú reggelek</span>
+    <span>Egyiránt frissen pörkölve</span>
+    <span>Reggeltől délutánig</span>
+    <span>Kézzel készült édességek</span>
+    <span>Lassú reggelek</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="mono section-label">№ 02 — Az itallap</div>
+  <h2 class="section-title">Egyszerű dolgok, <em>tökéletesen</em> elkészítve.</h2>
+
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div class="menu-num">01 / Espresso</div>
+      <h3>Ristretto</h3>
+      <p>Sűrű, koncentrált, intenzíven édes. A nap legtisztább kortya — egyetlen lélegzetvételnyi.</p>
+      <div class="menu-price"><span>25 ml</span><span>780 Ft</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-num">02 / Espresso</div>
+      <h3>Cortado</h3>
+      <p>Két rész espresso, két rész meleg tej. Egyensúly, csendben. Az olaszok titkos kedvence.</p>
+      <div class="menu-price"><span>120 ml</span><span>1 100 Ft</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-num">03 / Tej</div>
+      <h3>Flat White</h3>
+      <p>Bársonyos mikrohab, három korty alatt elfogy — ne siesd el. Etiópiai szemekből.</p>
+      <div class="menu-price"><span>180 ml</span><span>1 350 Ft</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-num">04 / Hideg</div>
+      <h3>Cold Brew</h3>
+      <p>Tizenkét óra hidegen áztatva. Csokoládés, lágy, savak nélkül. Kortyolható meditáció.</p>
+      <div class="menu-price"><span>250 ml</span><span>1 480 Ft</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-num">05 / Édes</div>
+      <h3>Vajas croissant</h3>
+      <p>Hetvenkét rétegnyi türelem. Reggel hatkor sült, délután kettőre elfogy. Általában.</p>
+      <div class="menu-price"><span>egy darab</span><span>890 Ft</span></div>
+    </div>
+    <div class="menu-item">
+      <div class="menu-num">06 / Édes</div>
+      <h3>Mákos rétes</h3>
+      <p>Nagymama receptje, könnyű kézzel. Citromos cukormázzal és egy csipet sóval. Hagyomány, megújítva.</p>
+      <div class="menu-price"><span>szelet</span><span>950 Ft</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="story">
+  <div class="story-grid">
+    <div class="story-text">
+      <div class="mono section-label">№ 03 — A történet</div>
+      <h2 class="section-title">Száz év, <em>egy szenvedély.</em></h2>
+      <p>1924-ben dédnagyapám, Aurora Béla, egy hajóskapitány, megnyitotta első kávézóját az Erzsébet körúton. Azt mondta, a kávé olyan, mint a tenger — sosem ugyanaz kétszer.</p>
+      <p>Négy generációval később még mindig ezt hisszük. A szemeket magunk pörköljük egy százéves olasz gépen, ami szerencsére nálunk maradt a háború után. Minden reggel ötkor kezdődik a műszak, és sosem siettetünk semmit — sem az embereket, sem az espressót.</p>
+      <p>Nem vagyunk divatosak. Nem akarunk azok lenni. Csak jó kávét akarunk főzni, lassan, jelenléttel, ahogy mindig is.</p>
+
+      <div class="story-stats">
+        <div>
+          <div class="stat-num">102</div>
+          <div class="stat-label">Év a szakmában</div>
+        </div>
+        <div>
+          <div class="stat-num">14</div>
+          <div class="stat-label">Származási ország</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-visual">
+      <div class="photo-frame photo-1">
+        <div class="photo-img"></div>
+        <div class="photo-caption">Pörkölés, hajnal 5:42</div>
+      </div>
+      <div class="photo-frame photo-2">
+        <div class="photo-img"></div>
+        <div class="photo-caption">Etiópiai szemek, friss szállítás</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" class="visit">
+  <div class="mono section-label">№ 04 — Látogatás</div>
+  <h2 class="section-title">Gyere át <em>egy csészére</em> — vagy kettőre.</h2>
+
+  <div class="visit-grid">
+    <div>
+      <table class="hours-table">
+        <tr><td>Hétfő</td><td>07:00 — 19:00</td></tr>
+        <tr><td>Kedd</td><td>07:00 — 19:00</td></tr>
+        <tr class="today"><td>Szerda</td><td>07:00 — 19:00 · nyitva</td></tr>
+        <tr><td>Csütörtök</td><td>07:00 — 20:00</td></tr>
+        <tr><td>Péntek</td><td>07:00 — 22:00</td></tr>
+        <tr><td>Szombat</td><td>08:00 — 22:00</td></tr>
+        <tr><td>Vasárnap</td><td>08:00 — 17:00</td></tr>
+      </table>
+    </div>
+
+    <div class="visit-info" id="kapcsolat">
+      <h3>Itt találsz minket</h3>
+      <address>
+        <strong>Aurora Kávéház</strong>
+        Erzsébet körút 42.<br>
+        1073 Budapest, VII. kerület<br>
+        <br>
+        +36 1 234 5678<br>
+        szia@aurorakavehaz.hu
+      </address>
+      <a href="#" class="btn">Útvonal a térképen →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h2>Aurora<span style="color: var(--rust)">·</span></h2>
+      <p>Kicsi kávéház, nagy szeretet. Reggeli rituálék óta 1924.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Menü</h4>
+      <ul>
+        <li><a href="#">Kávék</a></li>
+        <li><a href="#">Édességek</a></li>
+        <li><a href="#">Reggeli</a></li>
+        <li><a href="#">Szezonális</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kövess</h4>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Hírlevél</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Aurora Kávéház · Minden jog fenntartva</div>
+    <div class="mono">Készítve szeretettel ✦ Budapest</div>
+  </div>
+</footer>
+
+<script>
+  // Reveal animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section, .menu-item').forEach(el => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
